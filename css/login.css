@@ -1,0 +1,356 @@
+/* ============================================
+   AttendanceIQ - Login Page Styles
+   ============================================ */
+
+.login-body {
+  overflow: hidden;
+  height: 100vh;
+  position: relative;
+}
+
+/* Animated background */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(15,244,198,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,244,198,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.orb1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(15,244,198,0.08) 0%, transparent 70%);
+  top: -200px; left: -200px;
+  animation: float1 8s ease-in-out infinite;
+}
+.orb2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(123,97,255,0.08) 0%, transparent 70%);
+  bottom: -150px; right: -150px;
+  animation: float2 10s ease-in-out infinite;
+}
+@keyframes float1 {
+  0%,100% { transform: translate(0,0); }
+  50%      { transform: translate(30px,20px); }
+}
+@keyframes float2 {
+  0%,100% { transform: translate(0,0); }
+  50%      { transform: translate(-20px,30px); }
+}
+
+/* Layout */
+.login-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100vh;
+}
+
+/* Brand Panel (left 45%) */
+.brand-panel {
+  width: 45%;
+  background: linear-gradient(135deg, rgba(15,244,198,0.06) 0%, rgba(7,11,20,0) 60%);
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.brand-content {
+  max-width: 380px;
+  animation: fadeIn 0.6s ease;
+}
+.logo-mark {
+  margin-bottom: 20px;
+  animation: pulse-glow 3s ease infinite;
+  display: inline-block;
+}
+.brand-name {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+.brand-tagline {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+.pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: var(--transition);
+}
+.pill:hover {
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+
+.stats-row {
+  display: flex;
+  gap: 28px;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Form Panel (right 55%) */
+.form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow-y: auto;
+}
+.form-container {
+  width: 100%;
+  max-width: 420px;
+  animation: fadeIn 0.5s ease 0.1s both;
+}
+.form-header {
+  margin-bottom: 24px;
+}
+.form-header h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.form-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Demo notice */
+.demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(15,244,198,0.07);
+  border: 1px solid rgba(15,244,198,0.2);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 22px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.demo-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+.demo-notice code {
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+/* Role tabs */
+.role-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 20px;
+}
+.role-tab {
+  flex: 1;
+  padding: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+.role-tab.active {
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-weight: 700;
+}
+.role-tab:hover:not(.active) { color: var(--text-primary); }
+
+/* Input wrapper */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-icon {
+  position: absolute;
+  left: 13px;
+  color: var(--text-muted);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+.input-wrap input {
+  padding-left: 40px;
+  padding-right: 44px;
+}
+.toggle-pass {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition);
+}
+.toggle-pass:hover { color: var(--text-primary); }
+
+/* Error text */
+.field-error {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--accent-danger);
+  margin-top: 4px;
+  min-height: 18px;
+}
+
+/* Form options */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.checkbox-label input[type="checkbox"] { display: none; }
+.checkbox-custom {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.checkbox-label input:checked + .checkbox-custom {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.checkbox-label input:checked + .checkbox-custom::after {
+  content: '';
+  display: block;
+  width: 5px; height: 9px;
+  border: 2px solid var(--text-inverse);
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+/* Login button */
+.btn-login {
+  width: 100%;
+  padding: 13px;
+  background: var(--accent);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.btn-login:hover {
+  background: #00e8b5;
+  box-shadow: 0 0 30px var(--accent-glow);
+}
+.btn-login:hover::before { opacity: 1; }
+.btn-login:active { transform: scale(0.98); }
+
+.form-footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 24px;
+  line-height: 1.8;
+}
+.footer-copy { display: block; margin-top: 2px; }
+
+/* Error shake */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%,60% { transform: translateX(-6px); }
+  40%,80% { transform: translateX(6px); }
+}
+.shake { animation: shake 0.35s ease; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .brand-panel { display: none; }
+  .form-panel { padding: 24px 20px; }
+}
